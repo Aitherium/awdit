@@ -17,7 +17,7 @@ the next sync — change the source and let the lane publish.
 ## Build, test, verify
 
 ```bash
-python -m pytest tests -q        # the suite: 6 tests, green at v0.1.0
+python -m pytest tests -q        # the suite, green at v1.0.0
 pip install -e .                 # editable install for developing against it
 ```
 

@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .log import append, read
 from .verify import verify
 
@@ -32,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         if _aw_state.cli_banner(_sv if _sv is not None else __import__("sys").argv[1:]):
             return 0
     ap = argparse.ArgumentParser(prog="awdit", description=__doc__)
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     a = sub.add_parser("append", help="append a record")
